@@ -1,0 +1,15 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_vm_winServ2025_kereena_name": {
+            "value": null
+        },
+        "disks_vm_winServ2025_kereena_OsDisk_1_4cc5d4e1384e46a5ac846f8328b20454_externalid": {
+            "value": null
+        },
+        "networkInterfaces_vm_winserv2025_kereena640_z3_externalid": {
+            "value": null
+        }
+    }
+}

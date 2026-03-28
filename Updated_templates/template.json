@@ -1,0 +1,95 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_vm_winServ2025_kereena_name": {
+            "defaultValue": "vm-winServ2025-kereena",
+            "type": "String"
+        },
+        "disks_vm_winServ2025_kereena_OsDisk_1_4cc5d4e1384e46a5ac846f8328b20454_externalid": {
+            "defaultValue": "/subscriptions/3f3c36c9-7aba-46af-ae7e-631721ed419e/resourceGroups/ECOGNITS-RG/providers/Microsoft.Compute/disks/vm-winServ2025-kereena_OsDisk_1_4cc5d4e1384e46a5ac846f8328b20454",
+            "type": "String"
+        },
+        "networkInterfaces_vm_winserv2025_kereena640_z3_externalid": {
+            "defaultValue": "/subscriptions/3f3c36c9-7aba-46af-ae7e-631721ed419e/resourceGroups/Ecognits-RG/providers/Microsoft.Network/networkInterfaces/vm-winserv2025-kereena640_z3",
+            "type": "String"
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2025-04-01",
+            "name": "[parameters('virtualMachines_vm_winServ2025_kereena_name')]",
+            "location": "denmarkeast",
+            "zones": [
+                "3"
+            ],
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "Standard_D2s_v3"
+                },
+                "additionalCapabilities": {
+                    "hibernationEnabled": false
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "MicrosoftWindowsServer",
+                        "offer": "WindowsServer",
+                        "sku": "2025-datacenter-azure-edition",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "osType": "Windows",
+                        "name": "[concat(parameters('virtualMachines_vm_winServ2025_kereena_name'), '_OsDisk_1_4cc5d4e1384e46a5ac846f8328b20454')]",
+                        "createOption": "FromImage",
+                        "caching": "ReadWrite",
+                        "managedDisk": {
+                            "_comment1": "This is after updation of below key value",
+                            "storageAccountType": "StandardSSD_LRS",
+                            "id": "[parameters('disks_vm_winServ2025_kereena_OsDisk_1_4cc5d4e1384e46a5ac846f8328b20454_externalid')]"
+                        },
+                        "deleteOption": "Delete",
+                        "diskSizeGB": 127
+                    },
+                    "dataDisks": [],
+                    "diskControllerType": "SCSI"
+                },
+                "osProfile": {
+                    "computerName": "vm-winServ2025-",
+                    "adminUsername": "Kereena",
+                    "windowsConfiguration": {
+                        "provisionVMAgent": true,
+                        "enableAutomaticUpdates": true,
+                        "patchSettings": {
+                            "patchMode": "AutomaticByPlatform",
+                            "automaticByPlatformSettings": {
+                                "rebootSetting": "IfRequired"
+                            },
+                            "assessmentMode": "ImageDefault",
+                            "enableHotpatching": true
+                        }
+                    },
+                    "secrets": [],
+                    "allowExtensionOperations": true,
+                    "requireGuestProvisionSignal": true
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[parameters('networkInterfaces_vm_winserv2025_kereena640_z3_externalid')]",
+                            "properties": {
+                                "deleteOption": "Detach"
+                            }
+                        }
+                    ]
+                },
+                "diagnosticsProfile": {
+                    "bootDiagnostics": {
+                        "enabled": true
+                    }
+                }
+            }
+        }
+    ]
+}
